@@ -1,33 +1,44 @@
 # Werd
 
-A personal dictionary for iPhone. Look up words, save them to collections, and learn them with spaced-repetition flashcards.
+A personal dictionary for iPhone. Look up words, organize them into collections, and learn them with spaced-repetition flashcards.
 
-Werd is a web app. Added to your Home Screen from Safari, it opens full-screen with its own icon and works like a regular app, including offline for the words you've saved.
+Werd 2.0 uses a soft pastel color scheme with full light and dark themes. Werd is a web app. Added to your Home Screen from Safari, it opens full-screen with its own icon and works like a regular app, including offline for the words you've saved.
 
 ## Features
 
 - **Lookup:** Type a word or phrase and see suggestions as you type. If a word isn't found, Werd offers "did you mean" alternatives.
 - **Combined definitions:** Results from the Free Dictionary and Merriam-Webster are merged into one entry, grouped by part of speech, with near-duplicate definitions removed.
-- **Five result tabs:**
-  - **D** Definitions
-  - **S** Example sentences
-  - **T** Thesaurus (synonyms and antonyms)
-  - **E** Etymology
-  - **Pronunciation:** IPA, Merriam-Webster respelling, and audio
-- **Collections:** Save a word to Favorites or to any collections you create, as many as you like. Every lookup is also kept in History.
-- **Browse:** See every saved word in one alphabetical list, or filter by collection. Search across words, synonyms, and etymologies. Swipe left to remove a word. Rename, reorder, and delete collections.
+- **Five result tabs**, colored to match the flashcard rating buttons:
+  - **D** Definitions (blue)
+  - **S** Example sentences (sage)
+  - **T** Thesaurus: synonyms and antonyms (gold)
+  - **E** Etymology (lilac)
+  - **Pronunciation:** IPA, Merriam-Webster respelling, and audio (red)
+- **All:** Every word you look up is kept in "All," whether or not it's in a collection.
+- **Collections:**
+  - **Favorites**, plus any collections you create. A word can be in as many as you like.
+  - **Tricky Words** fills itself with every word you've rated Again or Hard in the last 30 days.
+- **Browse:**
+  - See all your words or filter by collection, with a heat-map mastery dot beside each word: New (gray outline), Learning (red), Familiar (yellow), Mastered (blue).
+  - Search across words, synonyms, and etymologies.
+  - Swipe right to add a word to collections. Swipe left to remove it from a collection, or, in "All," to delete it from the phone.
+  - Rename, reorder, delete, and share collections.
 - **Learn:**
-  - Practice one or more collections.
-  - Choose Definition, Synonym, or Etymology for the back of the card.
-  - Study front to back or back to front.
-  - Spaced repetition (SM-2 style) with Again / Hard / Good / Easy ratings.
-  - Stats for cards due today, words learned, and your daily streak.
-  - Reset progress by collection, by card type, or all at once.
-- **Settings:** Dark Mode, Merriam-Webster API keys, export and import, clear history, and delete all data.
+  - Choose "All" or any collections.
+  - Use your **Default** settings, or pick **Options**: Definition, Synonym, or Etymology on the back, front to back or back to front.
+  - Pick a mode: **Study** (no ratings), **Study & Test**, or **Test**.
+  - Scheduling uses **FSRS** with an adjustable target retention.
+  - Stats for cards due today, words mastered, and your daily streak.
+  - Reset progress for "All" or for any collection.
+- **Settings:**
+  - Dark Mode and Merriam-Webster API keys.
+  - Learn defaults.
+  - Export, share, and import collections, including building a collection from a CSV word list.
+  - Export and import all data, and delete all data.
 
 ## Installing on iPhone
 
-1. Open `https://brobbler.github.io/werd` in **Safari**.
+1. Open `https://<your-github-username>.github.io/werd` in **Safari**.
 2. Tap **Share**, then **Add to Home Screen**.
 3. Open Werd from your Home Screen.
 
@@ -42,10 +53,13 @@ The keys are stored only on your phone. They are never written into the app's co
 
 ## Your data
 
-- Everything (collections, history, saved entries, flashcard progress, and settings) is stored on your phone in the browser's local database. Nothing is sent anywhere except dictionary lookups.
-- When a word is no longer in any collection, including History, everything stored for it is permanently deleted: its saved entry, audio, and flashcard progress.
-- **Export** (Settings) saves all your data as a single JSON file. It's useful as a backup and for moving to a future native iPhone app. See [`FORMAT.md`](FORMAT.md) for the file layout.
-- **Import** loads an export file and either merges it with your current data or replaces it.
+- Everything (words, collections, flashcard progress and ratings, and settings) is stored on your phone in the browser's local database. Nothing is sent anywhere except dictionary lookups.
+- A word is deleted only when you delete it from "All." That permanently removes its saved entry, audio, flashcard progress, and ratings.
+- **Export all data** (Settings) saves everything as a single JSON file. It's useful as a backup and for moving to a future native iPhone app.
+- **Upgrading from Werd 1** happens automatically on first launch: History's words move into "All," flashcard progress converts to FSRS, and your collections, settings, and API keys are kept.
+- **Import all data** loads an export file, from Werd 1 or 2, and either merges it with your current data or replaces it.
+- **Sharing a collection** sends a Werd collection file (its words and definitions, but not your progress) through the iPhone share sheet. The recipient imports it in their own copy of Werd under Settings → Import a collection.
+- See [`FORMAT.md`](FORMAT.md) for the layout of every file type.
 
 Because the data lives on the phone, deleting the Home Screen app or clearing Safari's website data erases it. Export now and then as a backup.
 
@@ -63,9 +77,9 @@ Because the data lives on the phone, deleting the Home Screen app or clearing Sa
 | `app.js` | All app logic |
 | `sw.js` | Service worker that keeps the app available offline |
 | `manifest.webmanifest` | App name, icons, and display settings |
-| `apple-touch-icon.png`, `icons/` | App icons |
+| `apple-touch-icon.png`, `icons/` | App icons (the 𝒘 icon) |
 | `splash/` | Launch screens for iPhone sizes |
-| `FORMAT.md` | Export file format |
+| `FORMAT.md` | Export, collection, and CSV file formats |
 
 ## Hosting and updates
 

@@ -1,6 +1,6 @@
 /* Werd service worker: keeps the app itself available offline.
    Dictionary lookups go straight to the network; saved words live in IndexedDB. */
-const CACHE = 'werd-v1.0.0';
+const CACHE = 'werd-v2.0.0';
 const SHELL = [
   './', './index.html', './app.js', './manifest.webmanifest', './apple-touch-icon.png',
   './icons/icon-120.png', './icons/icon-152.png', './icons/icon-167.png', './icons/icon-180.png',
